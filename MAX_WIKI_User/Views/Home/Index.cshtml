@@ -1,0 +1,62 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "База знаний";
+}
+
+<section class="hero">
+    <div class="container">
+        <h1 class="hero-title">Поддержка Учебно-производственного Центра</h1>
+        <p class="hero-subtitle mb-4">
+            База знаний: инструкции, регламенты и ответы на частые вопросы сотрудников.
+            Поиск работает без регистрации и понимает опечатки.
+        </p>
+
+        <form class="search-form" method="get" asp-controller="Home" asp-action="Index" role="search">
+            <div class="input-group input-group-lg shadow-sm">
+                <span class="input-group-text bg-white border-0">🔍</span>
+                <input id="searchInput"
+                       class="form-control border-0"
+                       type="search"
+                       name="q"
+                       value="@Model.Query"
+                       placeholder="Например: приёмка товара, инструкция, склад…"
+                       autocomplete="off"
+                       aria-label="Поисковый запрос" />
+                <button class="btn btn-primary px-4" type="submit">Найти</button>
+            </div>
+            <div class="form-text hero-hint">Можно вводить часть слова — поиск подскажет подходящие статьи.</div>
+        </form>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 id="listHeading" class="h5 mb-0">
+            @(Model.IsSearchResult ? "Результаты поиска" : "Все статьи")
+        </h2>
+        <span class="text-muted small">
+            Найдено: <strong id="resultCount">@Model.Hits.Count</strong>
+            @if (!Model.IsSearchResult)
+            {
+                <span> · всего в базе: @Model.TotalArticles</span>
+            }
+        </span>
+    </div>
+
+    <div id="searchResults" aria-live="polite">
+        @if (Model.TotalArticles == 0 && !Model.IsSearchResult)
+        {
+            <div class="alert alert-info border-0 shadow-sm" role="alert">
+                В базе пока нет статей. Загляните позже — администраторы уже готовят материалы.
+            </div>
+        }
+        else
+        {
+            <partial name="_ArticleCards" model="Model.Hits" />
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/search.js" asp-append-version="true"></script>
+}

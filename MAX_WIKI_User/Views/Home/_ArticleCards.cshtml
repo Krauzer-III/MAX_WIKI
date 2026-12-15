@@ -1,0 +1,40 @@
+@model IReadOnlyList<ArticleCard>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info border-0 shadow-sm" role="alert">
+        По вашему запросу ничего не найдено. Попробуйте изменить формулировку или проверить опечатки.
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var card in Model)
+        {
+            <div class="col-12">
+                <article class="article-card card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h5 card-title mb-2">
+                            <a asp-controller="Articles" asp-action="Details" asp-route-id="@card.Id">@card.Title</a>
+                        </h3>
+
+                        @if (card.Tags.Count > 0)
+                        {
+                            <div class="tag-list mb-2">
+                                @foreach (var tag in card.Tags)
+                                {
+                                    <span class="tag-chip">@tag</span>
+                                }
+                            </div>
+                        }
+
+                        <p class="card-text text-secondary mb-2">@card.Excerpt</p>
+                        <div class="text-muted small">
+                            Обновлено @card.UpdatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}

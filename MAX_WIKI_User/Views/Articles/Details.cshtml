@@ -1,0 +1,40 @@
+@model MAX_WIKI_Core.Models.Article
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="container py-4">
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary btn-sm">← Назад к поиску</a>
+    </div>
+
+    <article class="article-full card border-0 shadow-sm">
+        <div class="card-body p-4 p-lg-5">
+            <h1 class="h3 mb-2">@Model.Title</h1>
+            <div class="text-muted small mb-3">
+                Обновлено @Model.UpdatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                @if (!string.IsNullOrWhiteSpace(Model.CreatedBy))
+                {
+                    <span> · @Model.CreatedBy</span>
+                }
+            </div>
+
+            @{
+                var tags = ArticleTags.Parse(Model.Tags);
+            }
+            @if (tags.Count > 0)
+            {
+                <div class="tag-list mb-4">
+                    @foreach (var tag in tags)
+                    {
+                        <span class="tag-chip">@tag</span>
+                    }
+                </div>
+            }
+
+            <div class="article-content">
+                @Html.Raw(Model.HtmlContent)
+            </div>
+        </div>
+    </article>
+</section>

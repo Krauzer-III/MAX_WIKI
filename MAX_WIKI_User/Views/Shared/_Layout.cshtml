@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d47a1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Поддержка УПЦ" />
+    <title>@ViewData["Title"] — Поддержка УПЦ</title>
+    <link rel="manifest" href="~/manifest.webmanifest" />
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="apple-touch-icon" href="~/icons/icon-192.png" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+<header class="site-header">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+        <a class="brand" asp-controller="Home" asp-action="Index">
+            <span class="brand-mark">УПЦ</span>
+            <span class="brand-text">
+                <span class="brand-title">Поддержка Учебно-производственного Центра</span>
+                <span class="brand-subtitle">База знаний</span>
+            </span>
+        </a>
+        <a class="btn btn-sm btn-outline-light text-nowrap" asp-controller="Pwa" asp-action="Index"
+           title="Установить приложение">
+            📲 Установить
+        </a>
+    </div>
+</header>
+
+<main class="flex-grow-1">
+    @RenderBody()
+</main>
+
+<footer class="site-footer py-3 mt-auto">
+    <div class="container text-center small">
+        Поддержка Учебно-производственного Центра · база знаний
+        <span class="mx-2">·</span>
+        <a class="link-secondary" asp-controller="Pwa" asp-action="Index">Установить приложение</a>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/pwa.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

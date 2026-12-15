@@ -1,0 +1,50 @@
+@model ArticleEditViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control form-control-lg"
+           placeholder="Например: Порядок приёмки товара на склад" maxlength="300" />
+    <span asp-validation-for="Title" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Tags" class="form-label"></label>
+    <div class="tag-input" data-tag-input>
+        <div class="tag-input-box" data-tag-container>
+            <input type="text" class="tag-input-field" data-tag-input-field
+                   placeholder="Введите тег и нажмите Tab" autocomplete="off" />
+        </div>
+    </div>
+    <input type="hidden" asp-for="Tags" data-tags-hidden />
+    <span asp-validation-for="Tags" class="text-danger small"></span>
+    <div class="form-text">Tab добавляет тег, Backspace удаляет последний. Теги помогают нечёткому поиску.</div>
+</div>
+
+<div class="form-check form-switch mb-3 p-3 bg-light rounded border">
+    @if (Model.ForAdmin)
+    {
+        <input class="form-check-input ms-0 me-2" type="checkbox" role="switch"
+               id="ForAdmin" name="ForAdmin" value="true" checked />
+    }
+    else
+    {
+        <input class="form-check-input ms-0 me-2" type="checkbox" role="switch"
+               id="ForAdmin" name="ForAdmin" value="true" />
+    }
+    <input type="hidden" name="ForAdmin" value="false" />
+    <label class="form-check-label fw-semibold" for="ForAdmin">Только для администраторов</label>
+    <div class="form-text mb-0">
+        Статья не появится в публичном поиске и на сайте — она будет доступна только в админке.
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="HtmlContent" class="form-label"></label>
+    <div class="editor-shell">
+        <div id="editor"></div>
+    </div>
+    <input type="hidden" asp-for="HtmlContent" id="HtmlContent" />
+    <span asp-validation-for="HtmlContent" class="text-danger small"></span>
+</div>

@@ -1,0 +1,19 @@
+## Сборка .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## Артефакты публикации
+publish/
+*.publishsettings
+
+## ОС
+.DS_Store
+Thumbs.db

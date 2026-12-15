@@ -1,0 +1,241 @@
+:root {
+    --upc-blue-900: #0a2f6b;
+    --upc-blue-800: #0d47a1;
+    --upc-blue-600: #1565c0;
+    --upc-blue-400: #42a5f5;
+    --upc-blue-050: #e8f1fb;
+    --upc-text: #12243d;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    background: #f3f7fc;
+    color: var(--upc-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Шапка админки ---------- */
+.admin-header {
+    background: linear-gradient(135deg, var(--upc-blue-900), var(--upc-blue-600));
+}
+
+.admin-header .navbar {
+    padding-top: .65rem;
+    padding-bottom: .65rem;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .16);
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: .5px;
+}
+
+.admin-header .nav-link {
+    color: rgba(255, 255, 255, .82);
+    font-weight: 500;
+    border-radius: .5rem;
+    padding: .45rem .85rem;
+}
+
+.admin-header .nav-link:hover,
+.admin-header .nav-link:focus {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+}
+
+.admin-footer {
+    background: #fff;
+    border-top: 1px solid #dbe7f5;
+}
+
+/* ---------- Карточки и таблицы ---------- */
+.card {
+    border-radius: .85rem;
+}
+
+.table > :not(caption) > * > * {
+    padding: .75rem 1rem;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.tag-chip {
+    display: inline-block;
+    padding: .15rem .6rem;
+    margin: 0 .3rem .3rem 0;
+    border-radius: 999px;
+    background: var(--upc-blue-050);
+    color: var(--upc-blue-800);
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+/* ---------- Ввод тегов ---------- */
+.tag-input-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    align-items: center;
+    min-height: 2.9rem;
+    padding: .45rem .6rem;
+    border: 1px solid #ced4da;
+    border-radius: .5rem;
+    background: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.tag-input-box:focus-within {
+    border-color: var(--upc-blue-400);
+    box-shadow: 0 0 0 .2rem rgba(66, 165, 245, .2);
+}
+
+.tag-input-field {
+    flex: 1 1 12rem;
+    min-width: 8rem;
+    border: 0;
+    outline: none;
+    padding: .15rem;
+    background: transparent;
+    font-size: .95rem;
+}
+
+.tag-chip-removable {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.tag-chip-remove {
+    border: 0;
+    background: transparent;
+    color: var(--upc-blue-800);
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    opacity: .65;
+}
+
+.tag-chip-remove:hover {
+    opacity: 1;
+}
+
+/* ---------- WYSIWYG ---------- */
+.editor-shell {
+    background: #fff;
+    border-radius: .5rem;
+    overflow: hidden;
+}
+
+#editor {
+    min-height: 320px;
+    font-size: 1rem;
+}
+
+.ql-toolbar.ql-snow,
+.ql-container.ql-snow {
+    border-color: #ced4da;
+}
+
+.ql-toolbar.ql-snow {
+    border-top-left-radius: .5rem;
+    border-top-right-radius: .5rem;
+    background: #f8fbff;
+}
+
+.ql-container.ql-snow {
+    border-bottom-left-radius: .5rem;
+    border-bottom-right-radius: .5rem;
+}
+
+/* ---------- Страница входа ---------- */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(66, 165, 245, .25), transparent 45%),
+        linear-gradient(135deg, var(--upc-blue-900), var(--upc-blue-600));
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    border-radius: 1.1rem;
+}
+
+.login-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--upc-blue-800), var(--upc-blue-400));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* ---------- Кнопки ---------- */
+.btn-primary {
+    background-color: var(--upc-blue-800);
+    border-color: var(--upc-blue-800);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--upc-blue-600);
+    border-color: var(--upc-blue-600);
+}
+
+.btn-outline-primary {
+    color: var(--upc-blue-800);
+    border-color: var(--upc-blue-800);
+}
+
+.btn-outline-primary:hover {
+    background: var(--upc-blue-800);
+    border-color: var(--upc-blue-800);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--upc-blue-400);
+    box-shadow: 0 0 0 .2rem rgba(66, 165, 245, .2);
+}
+
+/* ---------- Установка PWA ---------- */
+.install-page {
+    padding: 1rem 0 2rem;
+}
+
+.install-app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 1rem;
+    flex: 0 0 auto;
+}
+
+.install-steps li {
+    margin-bottom: .4rem;
+}
+
+.install-steps li:last-child {
+    margin-bottom: 0;
+}
